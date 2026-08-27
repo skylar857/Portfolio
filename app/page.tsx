@@ -183,9 +183,11 @@ export default function UltimatePortfolio() {
     let response = `> ${terminalInput}`;
     
     if (cmd === "help") {
-      response = "Available commands: [help, projects, resume, audit, clear, contact, goals, academics]";
+      response = "Available commands: [help, chronos, projects, resume, audit, clear, contact, goals, academics]";
+    } else if (cmd === "chronos") {
+      response = "Chronos.ai: Eternal Olympian Sanctuary. Live on Vercel at chronos-ai-phi.vercel.app";
     } else if (cmd === "projects") {
-      response = "Projects: AI Prompt Injection Firewall, SetGhost Studio, IntelliPCB, Apex Trading Agent.";
+      response = "Projects: Chronos.ai, AI Prompt Injection Firewall, SetGhost Studio, IntelliPCB, Apex Trading Agent.";
     } else if (cmd === "resume") {
       response = "Anirudh V. - B.E. Electronics Engineering (VLSI Design) @ CIT (CGPA: 7.53). AppSec & AI Engineer.";
     } else if (cmd === "goals") {
@@ -209,6 +211,16 @@ export default function UltimatePortfolio() {
   };
 
   const projectArchitectures = [
+    {
+      title: "Chronos.ai // Eternal Olympian Sanctuary",
+      stack: "Next.js, Tailwind CSS, Serverless SSE, Groq API",
+      desc: "An atmospheric, mythological-themed AI web application featuring real-time neural text streaming and low-latency cloud inference.",
+      architecture: [
+        "Client Interface -> [Next.js App Router & Tailwind CSS] -> Immersive dark-mythology UI dashboard",
+        "API Request -> [Serverless Route Handler (route.ts)] -> Securely bridges frontend to cloud inference",
+        "Neural Stream -> [Server-Sent Events (SSE)] -> Real-time token chunking & zero-latency rendering"
+      ]
+    },
     {
       title: "AI Prompt Injection Firewall",
       stack: "Python, Gemini API, Regex Heuristics",
@@ -257,7 +269,7 @@ export default function UltimatePortfolio() {
 
       <div className="relative z-20 bg-[#d4af37]/10 border-b border-[#d4af37]/30 text-[#d4af37] text-[11px] font-mono py-1.5 px-4 overflow-hidden whitespace-nowrap flex justify-between items-center">
         <div className="inline-block animate-marquee tracking-widest uppercase">
-          [SECURE_TELEMETRY]: OWASP LLM01 PROMPT INJECTION FIREWALL ACTIVE // VAPT ENGINES OPTIMIZED // TARGET: SAARLAND / TUM GERMANY // CHENNAI, INDIA
+          [SECURE_TELEMETRY]: CHRONOS.AI LIVE // OWASP LLM01 PROMPT INJECTION FIREWALL ACTIVE // VAPT ENGINES OPTIMIZED // TARGET: SAARLAND / TUM GERMANY // CHENNAI, INDIA
         </div>
         <div className="hidden lg:block text-[10px] text-gray-400 pl-4 border-l border-[#d4af37]/30 font-mono">
           LEDGER HASH: <span className="text-[#d4af37]">{cryptoHash}</span>
@@ -405,7 +417,7 @@ export default function UltimatePortfolio() {
                   type="text" 
                   value={terminalInput}
                   onChange={(e) => setTerminalInput(e.target.value)}
-                  placeholder="Type command ('help', 'projects', 'resume', 'academics')..."
+                  placeholder="Type command ('help', 'chronos', 'projects', 'resume')..."
                   className="flex-1 px-4 py-2.5 rounded-lg bg-gray-950 border border-gray-800 text-white text-xs font-mono focus:border-[#d4af37] focus:outline-none"
                 />
                 <button type="submit" className="px-5 py-2.5 rounded-lg bg-[#d4af37] text-black font-bold text-xs font-mono">Execute</button>
@@ -427,12 +439,24 @@ export default function UltimatePortfolio() {
                     </div>
                     <div className="pt-4 border-t border-gray-800/80 flex items-center justify-between">
                       <span className="text-[11px] font-mono text-gray-400">[PRODUCTION READY]</span>
-                      <button 
-                        onClick={() => { playClickSound(); setSelectedArchProject(proj); }}
-                        className="px-4 py-2 rounded bg-gray-900 border border-[#d4af37]/30 text-[#d4af37] text-xs font-mono hover:bg-[#d4af37] hover:text-black transition-all flex items-center gap-1.5"
-                      >
-                        <Layers className="w-3.5 h-3.5" /> View Architecture
-                      </button>
+                      <div className="flex items-center gap-2">
+                        {idx === 0 && (
+                          <a 
+                            href="https://chronos-ai-phi.vercel.app" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="px-3 py-2 rounded bg-[#d4af37] text-black text-xs font-mono font-bold hover:bg-[#c5a028] transition-all flex items-center gap-1"
+                          >
+                            Live ↗
+                          </a>
+                        )}
+                        <button 
+                          onClick={() => { playClickSound(); setSelectedArchProject(proj); }}
+                          className="px-4 py-2 rounded bg-gray-900 border border-[#d4af37]/30 text-[#d4af37] text-xs font-mono hover:bg-[#d4af37] hover:text-black transition-all flex items-center gap-1.5"
+                        >
+                          <Layers className="w-3.5 h-3.5" /> View Architecture
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -786,7 +810,7 @@ export default function UltimatePortfolio() {
               <h2 className="text-3xl font-bold text-white font-serif">M.Sc. / M.Tech in Cybersecurity Target</h2>
 
               <p className="text-gray-300 text-base leading-relaxed">
-                As an electronics and VLSI engineering student bridging hardware security with application-layer defense, my primary long-term academic objective is to pursue an advanced **M.Sc. or M.Tech in Cybersecurity** in Germany.
+                As an electronics and VLSI engineering student bridging hardware security with application-layer defense, my primary long-term academic objective is to pursue an advanced <strong className="text-[#d4af37]">M.Sc. or M.Tech in Cybersecurity</strong> in Germany.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
@@ -832,6 +856,10 @@ export default function UltimatePortfolio() {
               </div>
 
               <div className="space-y-1 text-xs text-gray-300">
+                <div onClick={() => { playClickSound(); setActiveTab("console"); setCmdPaletteOpen(false); }} className="p-3 rounded-lg hover:bg-gray-900 cursor-pointer flex justify-between items-center">
+                  <span>&gt;&gt; View Chronos.ai & Projects Console</span>
+                  <span className="text-[#d4af37]">Tab</span>
+                </div>
                 <div onClick={() => { playClickSound(); setActiveTab("cvss"); setCmdPaletteOpen(false); }} className="p-3 rounded-lg hover:bg-gray-900 cursor-pointer flex justify-between items-center">
                   <span>&gt;&gt; Open CVSS Risk Calculator</span>
                   <span className="text-[#d4af37]">Tab</span>
