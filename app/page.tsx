@@ -183,11 +183,15 @@ export default function UltimatePortfolio() {
     let response = `> ${terminalInput}`;
     
     if (cmd === "help") {
-      response = "Available commands: [help, chronos, projects, resume, audit, clear, contact, goals, academics]";
+      response = "Available commands: [help, aethermesh, chronos, setghost, projects, resume, audit, clear, contact, goals, academics]";
+    } else if (cmd === "aethermesh") {
+      response = "AetherMesh: Autonomous decentralized edge-fault recovery grid. Live at aether-mesh.vercel.app";
     } else if (cmd === "chronos") {
       response = "Chronos.ai: Eternal Olympian Sanctuary. Live on Vercel at chronos-ai-phi.vercel.app";
+    } else if (cmd === "setghost") {
+      response = "SetGhost: Multi-Agent Studio & Cinema Platform. Live at setghost-hjz8zkqs9by67kddks3zk8.streamlit.app";
     } else if (cmd === "projects") {
-      response = "Projects: Chronos.ai, AI Prompt Injection Firewall, SetGhost Studio, IntelliPCB, Apex Trading Agent.";
+      response = "Projects: AetherMesh, Chronos.ai, SetGhost, AI Prompt Injection Firewall, IntelliPCB.";
     } else if (cmd === "resume") {
       response = "Anirudh V. - B.E. Electronics Engineering (VLSI Design) @ CIT (CGPA: 7.53). AppSec & AI Engineer.";
     } else if (cmd === "goals") {
@@ -201,7 +205,7 @@ export default function UltimatePortfolio() {
       setTerminalInput("");
       return;
     } else if (cmd === "contact") {
-      response = "Email: anirudhv.vlsi2024@citchennai.net | Phone: +91 6374526227";
+      response = "Email: vanirudh104@gmail.com | Phone: +91 6374526227";
     } else {
       response = `Command not recognized: '${terminalInput}'. Type 'help' for options.`;
     }
@@ -212,13 +216,36 @@ export default function UltimatePortfolio() {
 
   const projectArchitectures = [
     {
+      title: "AetherMesh // P2P Edge-Fault Recovery Grid",
+      stack: "Next.js, Tailwind, Nebius, NVIDIA Nemotron",
+      liveUrl: "https://aether-mesh.vercel.app/",
+      desc: "Autonomous decentralized edge-fault recovery grid utilizing real-time LLM inference hot-patches and chaos injection workflows.",
+      architecture: [
+        "Distributed Node Grid -> [Next.js Edge Runtime] -> Monitors network fault telemetry in real time",
+        "Chaos Injection -> [Simulated Stress Engine] -> Triggers synthetic node failures across decentralized clusters",
+        "LLM Hot-Patch -> [Nebius Token Factory & NVIDIA Nemotron] -> Dynamically generates & pushes live recovery code patches"
+      ]
+    },
+    {
       title: "Chronos.ai // Eternal Olympian Sanctuary",
       stack: "Next.js, Tailwind CSS, Serverless SSE, Groq API",
+      liveUrl: "https://chronos-ai-phi.vercel.app/",
       desc: "An atmospheric, mythological-themed AI web application featuring real-time neural text streaming and low-latency cloud inference.",
       architecture: [
         "Client Interface -> [Next.js App Router & Tailwind CSS] -> Immersive dark-mythology UI dashboard",
         "API Request -> [Serverless Route Handler (route.ts)] -> Securely bridges frontend to cloud inference",
         "Neural Stream -> [Server-Sent Events (SSE)] -> Real-time token chunking & zero-latency rendering"
+      ]
+    },
+    {
+      title: "SetGhost - Multi-Agent Cinema Studio",
+      stack: "Streamlit, Python, Gemini 2.5 Flash, A2A Protocols",
+      liveUrl: "https://setghost-hjz8zkqs9by67kddks3zk8.streamlit.app/",
+      desc: "Advanced agentic platform developed for the Google AI Agentic Cinema Hackathon, tracking continuity and narrative state.",
+      architecture: [
+        "Live Takes & Reference Shots -> [Vision Supervisor Agent (Gemini 2.5 Flash)] -> Detects continuity/lighting mismatches",
+        "Trigger -> [Script Doctor & Dispatch Agent] -> Initiates A2A protocol for auto-generated screenplay revisions",
+        "Output -> Crew bulletins & production-intelligence telemetry dashboards"
       ]
     },
     {
@@ -230,36 +257,6 @@ export default function UltimatePortfolio() {
         "Passed Payload -> [Layer 2: Hardened LLM Semantic Guardrail] -> Evaluates adversarial intent",
         "Verdict -> Secure Execution or Blocked Response"
       ]
-    },
-    {
-      title: "SetGhost - Multi-Agent Studio",
-      stack: "Gemini 2.5 Flash, A2A Protocols, Python",
-      desc: "Autonomous AI Line Producer tracking continuity, prop, and lighting mismatches.",
-      architecture: [
-        "Live Takes & Reference Shots -> [Vision Supervisor Agent (Gemini 2.5 Flash)] -> Detects continuity/lighting mismatches",
-        "Trigger -> [Script Doctor & Dispatch Agent] -> Initiates A2A protocol for auto-generated screenplay revisions",
-        "Output -> Crew bulletins & production-intelligence telemetry dashboards"
-      ]
-    },
-    {
-      title: "IntelliPCB Defect Inspection",
-      stack: "OpenCV, Python, ReportLab",
-      desc: "Golden-reference computer vision pipeline comparing test PCBs against reference images.",
-      architecture: [
-        "Image Upload -> [OpenCV Golden-Reference Pipeline] -> Identifies manufacturing defects",
-        "Scoring -> Quality assessment & defect visualization",
-        "Export -> Auto-generated PDF inspection report via ReportLab"
-      ]
-    },
-    {
-      title: "Autonomous Quant Trading Agent",
-      stack: "Python Standard Library",
-      desc: "Mathematically driven trading agent built using only standard library for zero latency.",
-      architecture: [
-        "Market Data Feed -> [Standard Library Core] -> Zero external dependency drift",
-        "Risk Engine -> Dynamic risk management optimizing for Calmar ratio",
-        "Execution -> High-efficiency trade execution pipeline"
-      ]
     }
   ];
 
@@ -269,7 +266,7 @@ export default function UltimatePortfolio() {
 
       <div className="relative z-20 bg-[#d4af37]/10 border-b border-[#d4af37]/30 text-[#d4af37] text-[11px] font-mono py-1.5 px-4 overflow-hidden whitespace-nowrap flex justify-between items-center">
         <div className="inline-block animate-marquee tracking-widest uppercase">
-          [SECURE_TELEMETRY]: CHRONOS.AI LIVE // OWASP LLM01 PROMPT INJECTION FIREWALL ACTIVE // VAPT ENGINES OPTIMIZED // TARGET: SAARLAND / TUM GERMANY // CHENNAI, INDIA
+          [SECURE_TELEMETRY]: AETHERMESH LIVE // CHRONOS.AI ACTIVE // SETGHOST DEPLOYED // TARGET: SAARLAND / TUM GERMANY // CHENNAI, INDIA
         </div>
         <div className="hidden lg:block text-[10px] text-gray-400 pl-4 border-l border-[#d4af37]/30 font-mono">
           LEDGER HASH: <span className="text-[#d4af37]">{cryptoHash}</span>
@@ -417,7 +414,7 @@ export default function UltimatePortfolio() {
                   type="text" 
                   value={terminalInput}
                   onChange={(e) => setTerminalInput(e.target.value)}
-                  placeholder="Type command ('help', 'chronos', 'projects', 'resume')..."
+                  placeholder="Type command ('help', 'aethermesh', 'chronos', 'setghost', 'projects')..."
                   className="flex-1 px-4 py-2.5 rounded-lg bg-gray-950 border border-gray-800 text-white text-xs font-mono focus:border-[#d4af37] focus:outline-none"
                 />
                 <button type="submit" className="px-5 py-2.5 rounded-lg bg-[#d4af37] text-black font-bold text-xs font-mono">Execute</button>
@@ -426,7 +423,7 @@ export default function UltimatePortfolio() {
 
             <div className="space-y-6">
               <h2 className="text-2xl font-bold text-white font-serif flex items-center gap-3">
-                <Cpu className="w-5 h-5 text-[#d4af37]" /> Mission-Critical Engineering Projects
+                <Cpu className="w-5 h-5 text-[#d4af37]" /> Mission-Critical Engineering & Hackathon Projects
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -440,9 +437,9 @@ export default function UltimatePortfolio() {
                     <div className="pt-4 border-t border-gray-800/80 flex items-center justify-between">
                       <span className="text-[11px] font-mono text-gray-400">[PRODUCTION READY]</span>
                       <div className="flex items-center gap-2">
-                        {idx === 0 && (
+                        {proj.liveUrl && (
                           <a 
-                            href="https://chronos-ai-phi.vercel.app" 
+                            href={proj.liveUrl} 
                             target="_blank" 
                             rel="noopener noreferrer"
                             className="px-3 py-2 rounded bg-[#d4af37] text-black text-xs font-mono font-bold hover:bg-[#c5a028] transition-all flex items-center gap-1"
@@ -549,8 +546,8 @@ export default function UltimatePortfolio() {
                     <span>TACTIC: COLLECTION / DEFENSE EVASION</span>
                     <span className="text-[#d4af37]">ID: T1074 / T1027</span>
                   </div>
-                  <h4 className="text-white font-bold text-sm">SetGhost Multi-Agent Telemetry Mapping</h4>
-                  <p className="text-gray-300 font-sans text-sm">Monitors multi-agent state continuity and prevents data tampering across A2A protocol communication channels.</p>
+                  <h4 className="text-white font-bold text-sm">SetGhost & AetherMesh Telemetry Mapping</h4>
+                  <p className="text-gray-300 font-sans text-sm">Monitors multi-agent state continuity and decentralized node telemetry across distributed communication channels.</p>
                 </div>
               </div>
             </div>
@@ -681,21 +678,21 @@ export default function UltimatePortfolio() {
                     <div className="h-2 w-full bg-gray-950 rounded-full overflow-hidden"><div className="h-full bg-blue-400 w-[70%]" /></div>
                   </div>
                   <div>
-                    <div className="flex justify-between text-xs font-mono mb-1"><span>Streamlit & OpenCV</span><span className="text-amber-400">ADVANCED</span></div>
-                    <div className="h-2 w-full bg-gray-950 rounded-full overflow-hidden"><div className="h-full bg-amber-400 w-[80%]" /></div>
+                    <div className="flex justify-between text-xs font-mono mb-1"><span>Next.js, Tailwind & Streamlit</span><span className="text-amber-400">ADVANCED</span></div>
+                    <div className="h-2 w-full bg-gray-950 rounded-full overflow-hidden"><div className="h-full bg-amber-400 w-[90%]" /></div>
                   </div>
                 </div>
               </div>
 
               <div className="p-6 rounded-xl bg-gray-900/60 border border-gray-800 space-y-4">
-                <h3 className="text-sm font-mono text-[#d4af37] tracking-wider">AI, VISION & AGENTIC SYSTEMS</h3>
+                <h3 className="text-sm font-mono text-[#d4af37] tracking-wider">AI, EDGE & AGENTIC SYSTEMS</h3>
                 <div className="space-y-3 text-sm">
                   <div>
-                    <div className="flex justify-between text-xs font-mono mb-1"><span>Google Gemini API & Multi-Agent Systems</span><span className="text-[#d4af37]">ADVANCED</span></div>
+                    <div className="flex justify-between text-xs font-mono mb-1"><span>Nebius / NVIDIA Nemotron / Gemini API</span><span className="text-[#d4af37]">ADVANCED</span></div>
                     <div className="h-2 w-full bg-gray-950 rounded-full overflow-hidden"><div className="h-full bg-[#d4af37] w-[90%]" /></div>
                   </div>
                   <div>
-                    <div className="flex justify-between text-xs font-mono mb-1"><span>Computer Vision & Image Processing</span><span className="text-[#d4af37]">ADVANCED</span></div>
+                    <div className="flex justify-between text-xs font-mono mb-1"><span>Computer Vision & Multi-Agent Workflows</span><span className="text-[#d4af37]">ADVANCED</span></div>
                     <div className="h-2 w-full bg-gray-950 rounded-full overflow-hidden"><div className="h-full bg-[#d4af37] w-[85%]" /></div>
                   </div>
                 </div>
@@ -757,26 +754,26 @@ export default function UltimatePortfolio() {
             <div className="grid grid-cols-1 gap-4">
               <div className="p-4 rounded-xl bg-gray-900/60 border border-gray-800 flex justify-between items-center">
                 <div>
-                  <h4 className="text-white font-bold">TryHackMe - Security Engineer Learning Path</h4>
-                  <p className="text-xs text-gray-400 font-mono mt-1">64 Hours of Hands-on Security Engineering Labs</p>
+                  <h4 className="text-white font-bold">TryHackMe - Security Engineer Learning Path[cite: 1]</h4>
+                  <p className="text-xs text-gray-400 font-mono mt-1">64 Hours of Hands-on Security Engineering Labs[cite: 1]</p>
                 </div>
-                <span className="text-xs font-mono text-[#d4af37] px-3 py-1 rounded bg-[#d4af37]/10">Jan 2026</span>
+                <span className="text-xs font-mono text-[#d4af37] px-3 py-1 rounded bg-[#d4af37]/10">Jan 2026[cite: 1]</span>
               </div>
 
               <div className="p-4 rounded-xl bg-gray-900/60 border border-gray-800 flex justify-between items-center">
                 <div>
-                  <h4 className="text-white font-bold">TryHackMe - DevSecOps Learning Path</h4>
-                  <p className="text-xs text-gray-400 font-mono mt-1">26 Hours 45 Minutes of CI/CD & Pipeline Security</p>
+                  <h4 className="text-white font-bold">TryHackMe - DevSecOps Learning Path[cite: 3]</h4>
+                  <p className="text-xs text-gray-400 font-mono mt-1">26 Hours 45 Minutes of CI/CD & Pipeline Security[cite: 3]</p>
                 </div>
-                <span className="text-xs font-mono text-[#d4af37] px-3 py-1 rounded bg-[#d4af37]/10">Jan 2026</span>
+                <span className="text-xs font-mono text-[#d4af37] px-3 py-1 rounded bg-[#d4af37]/10">Jan 2026[cite: 3]</span>
               </div>
 
               <div className="p-4 rounded-xl bg-gray-900/60 border border-gray-800 flex justify-between items-center">
                 <div>
-                  <h4 className="text-white font-bold">TryHackMe Introduction to Networks</h4>
-                  <p className="text-xs text-gray-400 font-mono mt-1">Network Fundamentals & Packet Analysis</p>
+                  <h4 className="text-white font-bold">TryHackMe - Cyber Security 101 Learning Path[cite: 2]</h4>
+                  <p className="text-xs text-gray-400 font-mono mt-1">45 Hours 53 Minutes of Fundamental Security Training[cite: 2]</p>
                 </div>
-                <span className="text-xs font-mono text-[#d4af37] px-3 py-1 rounded bg-[#d4af37]/10">Verified</span>
+                <span className="text-xs font-mono text-[#d4af37] px-3 py-1 rounded bg-[#d4af37]/10">Jul 2025[cite: 2]</span>
               </div>
 
               <div className="p-4 rounded-xl bg-gray-900/60 border border-gray-800 flex justify-between items-center">
@@ -857,7 +854,7 @@ export default function UltimatePortfolio() {
 
               <div className="space-y-1 text-xs text-gray-300">
                 <div onClick={() => { playClickSound(); setActiveTab("console"); setCmdPaletteOpen(false); }} className="p-3 rounded-lg hover:bg-gray-900 cursor-pointer flex justify-between items-center">
-                  <span>&gt;&gt; View Chronos.ai & Projects Console</span>
+                  <span>&gt;&gt; View Projects & Console</span>
                   <span className="text-[#d4af37]">Tab</span>
                 </div>
                 <div onClick={() => { playClickSound(); setActiveTab("cvss"); setCmdPaletteOpen(false); }} className="p-3 rounded-lg hover:bg-gray-900 cursor-pointer flex justify-between items-center">
@@ -922,8 +919,8 @@ export default function UltimatePortfolio() {
 
                 <div className="space-y-3 text-xs font-mono text-gray-300">
                   <div className="flex items-center justify-between p-3 rounded-lg bg-gray-950 border border-gray-800">
-                    <span><strong>Email:</strong> anirudhv.vlsi2024@citchennai.net</span>
-                    <button onClick={() => copyToClipboard("anirudhv.vlsi2024@citchennai.net", "email")} className="px-3 py-1 rounded bg-gray-900 text-[#d4af37] hover:bg-gray-800 flex items-center gap-1">
+                    <span><strong>Email:</strong> vanirudh104@gmail.com</span>
+                    <button onClick={() => copyToClipboard("vanirudh104@gmail.com", "email")} className="px-3 py-1 rounded bg-gray-900 text-[#d4af37] hover:bg-gray-800 flex items-center gap-1">
                       <Copy className="w-3 h-3" /> {copiedField === "email" ? "Copied!" : "Copy"}
                     </button>
                   </div>
